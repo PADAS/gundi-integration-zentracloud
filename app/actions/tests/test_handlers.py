@@ -187,3 +187,9 @@ def test_pull_config_location_for_matches_by_serial():
     })
     assert config.location_for("z6-1").lat == 36.9
     assert config.location_for("z6-2") is None
+
+
+def test_type_description_defaults_to_the_portal_text():
+    from app import settings
+
+    assert settings.INTEGRATION_TYPE_DESCRIPTION == "Weather station readings from METER devices on Zentra Cloud."
